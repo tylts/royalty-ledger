@@ -19,7 +19,7 @@ public class RightsHolderService {
     public RightsHolderResponse create(CreateRightsHolderRequest request) {
         RightsHolder rightsHolder = new RightsHolder(request.name(), request.type(), request.email());
         RightsHolder saved = rightsHolderRepository.save(rightsHolder);
-        return RightsHolderResponse.from(rightsHolder);
+        return RightsHolderResponse.from(saved);
     }
 
     @Transactional(readOnly = true)
